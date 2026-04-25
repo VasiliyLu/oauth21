@@ -1,0 +1,13 @@
+@{
+    ViewData["Title"] = "Выход";
+}
+<div style="max-width:400px; margin:80px auto; font-family:sans-serif">
+    <h2>Выйти из системы?</h2>
+    <form method="post" asp-action="LogoutPost" asp-controller="Authorization">
+        @Html.AntiForgeryToken()
+        <button type="submit" style="background:#dc3545;color:white;border:none;padding:10px 24px;cursor:pointer;border-radius:4px">
+            Выйти
+        </button>
+        <a href="/" style="margin-left:12px">Отмена</a>
+    </form>
+</div>

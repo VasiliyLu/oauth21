@@ -1,0 +1,38 @@
+@{
+    ViewData["Title"] = "OAuth 2.1 Demo";
+}
+
+<div style="max-width:700px; margin:40px auto; font-family:sans-serif">
+    <h1>OAuth 2.1 + OIDC Demo</h1>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div style="background:#e6f4ea; border:1px solid #81c995; padding:16px; border-radius:8px; margin-bottom:24px">
+            <strong>Залогинен как:</strong> @User.Identity.Name
+        </div>
+
+        <ul>
+            <li><a href="/Home/Profile">Мой профиль (claims из id_token)</a></li>
+            <li><a href="/Home/ApiDemo">Демо вызова ResourceApi</a></li>
+            <li><a href="/Home/Logout">Выйти</a></li>
+        </ul>
+    }
+    else
+    {
+        <p>Ты не залогинен.</p>
+        <a href="/Home/Profile"
+           style="background:#0070f3;color:white;padding:10px 20px;text-decoration:none;border-radius:6px">
+            Войти через AuthServer →
+        </a>
+        <div style="margin-top:32px; background:#fff8e1; border:1px solid #ffe082; padding:16px; border-radius:8px">
+            <strong>Что произойдёт:</strong>
+            <ol>
+                <li>WebClient перенаправит тебя на <code>https://localhost:5001/connect/authorize</code></li>
+                <li>AuthServer покажет страницу логина</li>
+                <li>После входа — редирект обратно с <code>code</code></li>
+                <li>WebClient обменяет <code>code</code> на <code>access_token</code> + <code>id_token</code></li>
+                <li>Токены сохраняются в зашифрованный HttpOnly cookie</li>
+            </ol>
+        </div>
+    }
+</div>

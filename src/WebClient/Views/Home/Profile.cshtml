@@ -1,0 +1,42 @@
+@{
+    ViewData["Title"] = "Мой профиль";
+}
+
+<div style="max-width:700px; margin:40px auto; font-family:sans-serif">
+    <h1>Профиль пользователя</h1>
+    <p style="color:#666">Claims, полученные из <code>id_token</code> и UserInfo endpoint после логина.</p>
+
+    <table style="border-collapse:collapse; width:100%">
+        <thead>
+            <tr style="background:#f5f5f5">
+                <th style="border:1px solid #ddd; padding:8px; text-align:left">Claim Type</th>
+                <th style="border:1px solid #ddd; padding:8px; text-align:left">Value</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var claim in User.Claims)
+            {
+                <tr>
+                    <td style="border:1px solid #ddd; padding:8px; font-family:monospace; color:#0070f3">@claim.Type</td>
+                    <td style="border:1px solid #ddd; padding:8px">@claim.Value</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div style="margin-top:24px; background:#f0f4ff; padding:16px; border-radius:8px">
+        <strong>Что значат ключевые claims:</strong>
+        <ul>
+            <li><code>sub</code> — Subject: уникальный ID пользователя (стабилен, используй его в своей БД)</li>
+            <li><code>name</code> — отображаемое имя</li>
+            <li><code>email</code> — email (получен через scope <code>email</code>)</li>
+            <li><code>iss</code> — Issuer: кто выдал токен</li>
+            <li><code>aud</code> — Audience: кому предназначен</li>
+        </ul>
+    </div>
+
+    <p style="margin-top:16px">
+        <a href="/Home/ApiDemo">→ Попробовать вызов ResourceApi</a> |
+        <a href="/">← Главная</a>
+    </p>
+</div>

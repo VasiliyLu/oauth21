@@ -1,0 +1,39 @@
+@page
+@model AuthServer.Pages.Account.LoginModel
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<div style="max-width:400px; margin:80px auto; font-family:sans-serif">
+    <h2>Войдите в систему</h2>
+    <p style="color:#666; font-size:14px">
+        Это Authorization Server (OpenIddict). Для учёбы логин/пароль хранятся в памяти.
+    </p>
+
+    @if (!string.IsNullOrEmpty(Model.Error))
+    {
+        <div style="background:#fee; border:1px solid #f88; padding:10px; border-radius:4px; margin-bottom:16px">
+            @Model.Error
+        </div>
+    }
+
+    <form method="post">
+        <input type="hidden" asp-for="ReturnUrl" />
+        <div style="margin-bottom:12px">
+            <label>Логин</label><br />
+            <input asp-for="Username" style="width:100%;padding:8px;box-sizing:border-box" autocomplete="username" />
+        </div>
+        <div style="margin-bottom:16px">
+            <label>Пароль</label><br />
+            <input asp-for="Password" type="password" style="width:100%;padding:8px;box-sizing:border-box" autocomplete="current-password" />
+        </div>
+        <button type="submit" style="background:#0070f3;color:white;border:none;padding:10px 24px;cursor:pointer;border-radius:4px">
+            Войти
+        </button>
+    </form>
+
+    <hr style="margin-top:24px"/>
+    <p style="color:#888;font-size:12px">
+        Тестовые аккаунты: <code>alice / alice</code> или <code>bob / bob</code>
+    </p>
+</div>
